@@ -12,3 +12,5 @@
 | 2026-10-21 | 219 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) | accepted | Easy | Array, Hash Table, Sliding Window |  | 0.03 ms | 1 |  |
 | 2026-10-22 | 303 | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) | accepted | Easy | Array, Design, Prefix Sum |  | 0.01 ms | 2 |  |
 | 2026-10-22 | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | accepted | Easy | String, Stack, Bracket Sequences |  | 0.01 ms | 1 |  |
+| - | 160 | [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists/) | attempted | Easy | Hash Table, Linked List, Two Pointers |  |  | 1 |  |
+| 2026-12-01 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | passed locally | Medium | Array, Hash Table, String, Sorting | O(n) | 0.02 ms | 3 |  |

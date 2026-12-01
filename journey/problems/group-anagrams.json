@@ -1,0 +1,28 @@
+{
+    "questionFrontendId":  "49",
+    "title":  "Group Anagrams",
+    "titleSlug":  "group-anagrams",
+    "difficulty":  "Medium",
+    "isPaidOnly":  false,
+    "topicTags":  [
+                      {
+                          "name":  "Array"
+                      },
+                      {
+                          "name":  "Hash Table"
+                      },
+                      {
+                          "name":  "String"
+                      },
+                      {
+                          "name":  "Sorting"
+                      }
+                  ],
+    "metaData":  "{\r\n  \"name\": \"groupAnagrams\",\r\n  \"params\": [\r\n    {\r\n      \"name\": \"strs\",\r\n      \"type\": \"string[]\"\r\n    }\r\n  ],\r\n  \"return\": {\r\n    \"type\": \"list\u003clist\u003cstring\u003e\u003e\",\r\n    \"dealloc\": true\r\n  }\r\n}",
+    "exampleTestcaseList":  [
+                                "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+                                "[\"\"]",
+                                "[\"a\"]"
+                            ],
+    "content":  "\u003cp\u003eGiven an array of strings \u003ccode\u003estrs\u003c/code\u003e, group the \u003cspan data-keyword=\"anagram\"\u003eanagrams\u003c/span\u003e together. You can return the answer in \u003cstrong\u003eany order\u003c/strong\u003e.\u003c/p\u003e\n\n\u003cp\u003e\u0026nbsp;\u003c/p\u003e\n\u003cp\u003e\u003cstrong class=\"example\"\u003eExample 1:\u003c/strong\u003e\u003c/p\u003e\n\n\u003cdiv class=\"example-block\"\u003e\n\u003cp\u003e\u003cstrong\u003eInput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003estrs = [\u0026quot;eat\u0026quot;,\u0026quot;tea\u0026quot;,\u0026quot;tan\u0026quot;,\u0026quot;ate\u0026quot;,\u0026quot;nat\u0026quot;,\u0026quot;bat\u0026quot;]\u003c/span\u003e\u003c/p\u003e\n\n\u003cp\u003e\u003cstrong\u003eOutput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003e[[\u0026quot;bat\u0026quot;],[\u0026quot;nat\u0026quot;,\u0026quot;tan\u0026quot;],[\u0026quot;ate\u0026quot;,\u0026quot;eat\u0026quot;,\u0026quot;tea\u0026quot;]]\u003c/span\u003e\u003c/p\u003e\n\n\u003cp\u003e\u003cstrong\u003eExplanation:\u003c/strong\u003e\u003c/p\u003e\n\n\u003cul\u003e\n\t\u003cli\u003eThere is no string in strs that can be rearranged to form \u003ccode\u003e\u0026quot;bat\u0026quot;\u003c/code\u003e.\u003c/li\u003e\n\t\u003cli\u003eThe strings \u003ccode\u003e\u0026quot;nat\u0026quot;\u003c/code\u003e and \u003ccode\u003e\u0026quot;tan\u0026quot;\u003c/code\u003e are anagrams as they can be rearranged to form each other.\u003c/li\u003e\n\t\u003cli\u003eThe strings \u003ccode\u003e\u0026quot;ate\u0026quot;\u003c/code\u003e, \u003ccode\u003e\u0026quot;eat\u0026quot;\u003c/code\u003e, and \u003ccode\u003e\u0026quot;tea\u0026quot;\u003c/code\u003e are anagrams as they can be rearranged to form each other.\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/div\u003e\n\n\u003cp\u003e\u003cstrong class=\"example\"\u003eExample 2:\u003c/strong\u003e\u003c/p\u003e\n\n\u003cdiv class=\"example-block\"\u003e\n\u003cp\u003e\u003cstrong\u003eInput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003estrs = [\u0026quot;\u0026quot;]\u003c/span\u003e\u003c/p\u003e\n\n\u003cp\u003e\u003cstrong\u003eOutput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003e[[\u0026quot;\u0026quot;]]\u003c/span\u003e\u003c/p\u003e\n\u003c/div\u003e\n\n\u003cp\u003e\u003cstrong class=\"example\"\u003eExample 3:\u003c/strong\u003e\u003c/p\u003e\n\n\u003cdiv class=\"example-block\"\u003e\n\u003cp\u003e\u003cstrong\u003eInput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003estrs = [\u0026quot;a\u0026quot;]\u003c/span\u003e\u003c/p\u003e\n\n\u003cp\u003e\u003cstrong\u003eOutput:\u003c/strong\u003e \u003cspan class=\"example-io\"\u003e[[\u0026quot;a\u0026quot;]]\u003c/span\u003e\u003c/p\u003e\n\u003c/div\u003e\n\n\u003cp\u003e\u0026nbsp;\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eConstraints:\u003c/strong\u003e\u003c/p\u003e\n\n\u003cul\u003e\n\t\u003cli\u003e\u003ccode\u003e1 \u0026lt;= strs.length \u0026lt;= 10\u003csup\u003e4\u003c/sup\u003e\u003c/code\u003e\u003c/li\u003e\n\t\u003cli\u003e\u003ccode\u003e0 \u0026lt;= strs[i].length \u0026lt;= 100\u003c/code\u003e\u003c/li\u003e\n\t\u003cli\u003e\u003ccode\u003estrs[i]\u003c/code\u003e consists of lowercase English letters.\u003c/li\u003e\n\u003c/ul\u003e\n"
+}
