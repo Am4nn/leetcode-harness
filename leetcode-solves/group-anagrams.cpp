@@ -1,19 +1,30 @@
 class Solution {
+
+  string getHashKey(const string &str) {
+    vector<int> freq(26, 0);
+    for (char ch : str) {
+      ++freq[ch - 'a'];
+    }
+    string hashKey = "";
+    for (size_t i = 0; i < 26; ++i) {
+      if (freq[i] != 0) {
+        hashKey += char('a' + i) + to_string(freq[i]);
+      }
+    }
+    return hashKey;
+  }
+
 public:
   vector<vector<string>> groupAnagrams(vector<string> &strs) {
-    vector<string> copy(strs);
-    for (string& str : copy) {
-      sort(str.begin(), str.end());
-    }
-
     vector<vector<string>> ans;
     unordered_map<string, size_t> strIndexMap;
 
-    for (size_t i = 0; i < copy.size(); i++) {
-      auto val = strIndexMap.find(copy[i]);
+    for (size_t i = 0; i < strs.size(); i++) {
+      string hashKey = getHashKey(strs[i]);
+      auto val = strIndexMap.find(hashKey);
       if (val == strIndexMap.end()) {
         // not found - push in hashmap and ans
-        strIndexMap[copy[i]] = ans.size();
+        strIndexMap[hashKey] = ans.size();
         ans.push_back(vector<string>{strs[i]});
       } else {
         // found - push only in ans
